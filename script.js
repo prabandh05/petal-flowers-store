@@ -29,8 +29,13 @@ if (bookingForm) {
     const message = encodeURIComponent(
       `Hello Anoop, I would like to book a custom bouquet.\n\nName: ${name}\nMy WhatsApp: ${data.get('whatsapp')}\nOccasion: ${data.get('occasion')}\nDelivery date: ${data.get('date')}\nPreferred time: ${data.get('time')}\nDelivery area: ${data.get('area')}\nBouquet mood: ${data.get('mood')}\nIdeas / notes: ${data.get('notes') || 'No additional notes'}\n\nPlease share flower samples and the next steps.`
     );
+    const whatsappUrl = `https://wa.me/917411897913?text=${message}`;
     document.querySelector('#customer-name').textContent = name.split(' ')[0];
-    document.querySelector('#whatsapp-enquiry').href = `https://wa.me/917411897913?text=${message}`;
+    document.querySelector('#whatsapp-enquiry').href = whatsappUrl;
+    const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (!whatsappWindow) {
+      window.location.href = whatsappUrl;
+    }
     bookingForm.hidden = true;
     document.querySelector('#form-success').hidden = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
